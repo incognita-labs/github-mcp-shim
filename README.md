@@ -38,6 +38,17 @@ nix build github:incognita-labs/github-mcp-shim
 nix run github:incognita-labs/github-mcp-shim
 ```
 
+Or add it as a flake input + overlay in a project's `flake.nix`:
+
+```nix
+inputs.github-mcp-shim = {
+  url = "github:incognita-labs/github-mcp-shim";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+# Add `inputs.github-mcp-shim.overlays.default` to `overlays`,
+# then include `github-mcp-shim` in your devShell `packages`.
+```
+
 ## Finding Your Credentials
 
 | Identifier          | Where to find it                                                                                                                                                                               |

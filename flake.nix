@@ -91,6 +91,13 @@
         };
     in
     {
+      overlays = {
+        default = final: _prev: {
+          github-mcp-shim = mkPackage final;
+        };
+        github-mcp-shim = inputs.self.overlays.default;
+      };
+
       packages = forAllSystems (
         system:
         let
